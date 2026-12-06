@@ -58,7 +58,7 @@ fun HybridDashboard() {
                     else -> SettingsPage()
                 }
                 Text(
-                    "MyCitroën Hybrid 225 · versão 0.2.0",
+                    "MyCitroën Hybrid 225 · versão 0.3.0",
                     color = Muted, fontSize = 10.sp,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -178,11 +178,20 @@ private fun EnergyPage() {
         MetricCard("Bateria", "—", "Estado indisponível", Icons.Default.BatteryFull, Modifier.weight(1f))
         MetricCard("Autonomia EV", "— km", "Sem dados reais", Icons.Default.ElectricCar, Modifier.weight(1f))
     }
+    SectionTitle("Consumo elétrico")
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        MetricCard("Médio", "— kWh/100 km", "Por distância percorrida", Icons.Default.ShowChart, Modifier.weight(1f))
+        MetricCard("Última viagem", "— kWh", "Energia utilizada", Icons.Default.Route, Modifier.weight(1f))
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        MetricCard("Este mês", "— kWh", "Consumo acumulado", Icons.Default.CalendarMonth, Modifier.weight(1f))
+        MetricCard("Modo elétrico", "— %", "Quota de condução EV", Icons.Default.Bolt, Modifier.weight(1f))
+    }
     FeatureCard("Estado da carga", "Percentagem, potência e tempo estimado", Icons.Default.BatteryChargingFull)
     FeatureCard("Programar carregamento", "Horários preferenciais e tarifa económica", Icons.Default.Schedule)
     FeatureCard("Histórico de carregamentos", "Sessões, duração e energia adicionada", Icons.Default.History)
-    FeatureCard("Consumos", "Consumo elétrico e combustível por percurso", Icons.Default.ShowChart)
-    Text("Estas opções serão preenchidas quando existir uma integração autenticada com o veículo.", color = Muted, fontSize = 11.sp)
+    FeatureCard("Comparar consumos", "Condução elétrica e híbrida lado a lado", Icons.Default.CompareArrows)
+    Text("Os valores reais serão apresentados após ligação autenticada. Não são estimativas nem dados simulados.", color = Muted, fontSize = 11.sp)
 }
 
 @Composable
@@ -191,8 +200,15 @@ private fun TripsPage() {
     SectionTitle("Viagens e eficiência")
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         MetricCard("Última viagem", "— km", "Sem registos", Icons.Default.Route, Modifier.weight(1f))
-        MetricCard("Consumo médio", "—", "Sem dados", Icons.Default.ShowChart, Modifier.weight(1f))
+        MetricCard("Consumo elétrico", "— kWh/100 km", "Média por viagem", Icons.Default.ElectricCar, Modifier.weight(1f))
     }
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        MetricCard("Energia usada", "— kWh", "Último percurso", Icons.Default.Bolt, Modifier.weight(1f))
+        MetricCard("Combustível", "— L/100 km", "Média em modo híbrido", Icons.Default.LocalGasStation, Modifier.weight(1f))
+    }
+    SectionTitle("Comparação de condução")
+    FeatureCard("Modo 100% elétrico", "Consumo em kWh/100 km e distância elétrica", Icons.Default.Bolt)
+    FeatureCard("Modo híbrido", "Consumo de combustível e apoio elétrico", Icons.Default.SyncAlt)
     FeatureCard("Histórico de viagens", "Data, distância, duração e tipo de condução", Icons.Default.History)
     FeatureCard("Análise de eficiência", "Percentagem elétrica e consumo combinado", Icons.Default.Insights)
     FeatureCard("Viagens favoritas", "Guardar percursos frequentes", Icons.Default.StarBorder)

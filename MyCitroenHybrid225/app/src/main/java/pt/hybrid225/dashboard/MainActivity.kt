@@ -58,7 +58,7 @@ fun HybridDashboard() {
                     else -> SettingsPage()
                 }
                 Text(
-                    "MyCitroën Hybrid 225 · versão 0.3.0",
+                    "MyCitroën Hybrid 225 · versão 0.4.0",
                     color = Muted, fontSize = 10.sp,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -206,13 +206,55 @@ private fun TripsPage() {
         MetricCard("Energia usada", "— kWh", "Último percurso", Icons.Default.Bolt, Modifier.weight(1f))
         MetricCard("Combustível", "— L/100 km", "Média em modo híbrido", Icons.Default.LocalGasStation, Modifier.weight(1f))
     }
+    SectionTitle("Consumo por viagem")
+    Text("Cada percurso terá o seu próprio resumo, separado dos totais mensais.", color = Muted, fontSize = 11.sp)
+    TripConsumptionCard("Viagem mais recente", "Data e hora por confirmar")
+    TripConsumptionCard("Viagem anterior", "Data e hora por confirmar")
+    TripConsumptionCard("Percurso anterior", "Data e hora por confirmar")
     SectionTitle("Comparação de condução")
-    FeatureCard("Modo 100% elétrico", "Consumo em kWh/100 km e distância elétrica", Icons.Default.Bolt)
-    FeatureCard("Modo híbrido", "Consumo de combustível e apoio elétrico", Icons.Default.SyncAlt)
+    FeatureCard("Modo 100% elétrico", "Consumo em kWh e kWh/100 km por viagem", Icons.Default.Bolt)
+    FeatureCard("Modo híbrido", "Combustível em litros e L/100 km por viagem", Icons.Default.SyncAlt)
     FeatureCard("Histórico de viagens", "Data, distância, duração e tipo de condução", Icons.Default.History)
     FeatureCard("Análise de eficiência", "Percentagem elétrica e consumo combinado", Icons.Default.Insights)
     FeatureCard("Viagens favoritas", "Guardar percursos frequentes", Icons.Default.StarBorder)
     FeatureCard("Exportar dados", "Preparar relatório de viagens", Icons.Default.FileDownload)
+}
+
+@Composable
+private fun TripConsumptionCard(title: String, subtitle: String) {
+    Surface(color = Panel, shape = RoundedCornerShape(17.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(subtitle, color = Muted, fontSize = 10.sp)
+                }
+                Icon(Icons.Default.Route, null, tint = Accent)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TripValue("Distância", "— km", Modifier.weight(1f))
+                TripValue("Duração", "— min", Modifier.weight(1f))
+                TripValue("Modo EV", "— %", Modifier.weight(1f))
+            }
+            HorizontalDivider(color = Panel2)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TripValue("Energia", "— kWh", Modifier.weight(1f))
+                TripValue("Consumo EV", "— kWh/100 km", Modifier.weight(1f))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TripValue("Combustível", "— L", Modifier.weight(1f))
+                TripValue("Consumo híbrido", "— L/100 km", Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun TripValue(label: String, value: String, modifier: Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Text(label, color = Muted, fontSize = 9.sp)
+        Text(value, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+    }
 }
 
 @Composable
